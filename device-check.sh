@@ -207,38 +207,44 @@ section() {
 android_art() {
   local color="$1" y x top bottom fg bg cell
   local -a sprite=(
-    '...h........h...'
-    '....h......h....'
+    '...hh......hh...'
+    '...hh......hh...'
+    '....m......m....'
     '.....h....h.....'
-    '.....hhhhhh.....'
-    '....hmmmmmmh....'
-    '...hmmmmmmmmh...'
-    '..hmmmmmmmmmmh..'
-    '..hmmmmmmmmmmh..'
-    '..mmm..mm..mmm..'
-    '..mmm..mm..mmm..'
+    '....hhhhhhhh....'
+    '..hhmmmmmmmmhh..'
+    '.hmmmmmmmmmmmmh.'
+    '.hmmmmmmmmmmmmh.'
+    '.hmddddddddddmh.'
+    '.hmdeeddddeedmh.'
+    '.mmdeeddddeedmm.'
+    '.mbddddddddddbm.'
     '..bbbbbbbbbbbb..'
-    '...bbbbbbbbbb...'
+    '...ssssssssss...'
     '................'
-    '................'
-    '..h.hhhhhhhh.h..'
-    '.hm.hhhhhhhh.mh.'
-    '.mm.mmmmmmmm.mm.'
-    '.mm.mmmmmmmm.mm.'
-    '.mb.mmmmmmmm.bm.'
-    '..b.mmmmmmmm.b..'
+    '.......ss.......'
+    '.hb.hmmmmmmh.bh.'
+    '.hb.hmmmmmmh.bh.'
+    '.mb.mmbhhbmm.bm.'
+    '.mb.mmbhhbmm.bm.'
+    '.bb.mmmmmmmm.bb.'
+    '.bs.mmmmmmmm.sb.'
     '....bbbbbbbb....'
-    '....bbbbbbbb....'
-    '.....bb..bb.....'
-    '.....bs..sb.....'
-    '.....bs..sb.....'
-    '................'
+    '....bssssssb....'
+    '....mbb..bbm....'
+    '....mbb..bbm....'
+    '....bbs..sbb....'
+    '....sss..sss....'
   )
-  local -A palette=([s]=29 [b]=35 [m]=72 [h]=78)
+  local -A palette=([s]=22 [b]=29 [m]=36 [h]=79 [d]=23 [e]=158)
   for ((y=0; y<${#sprite[@]}; y+=2)); do
     for ((x=0; x<16; x++)); do
       top=${sprite[y]:x:1}
       bottom=${sprite[y+1]:x:1}
+      if [[ "$color" != 1 ]]; then
+        [[ "$top" != d ]] || top='.'
+        [[ "$bottom" != d ]] || bottom='.'
+      fi
       fg='' bg=''
       case "$top$bottom" in
         '..') cell=' ';;
@@ -263,7 +269,7 @@ android_art() {
     done
     printf '\n'
   done
-  if [[ "$color" == 1 ]]; then printf '    \033[38;5;78mANDROID\033[0m     \n'
+  if [[ "$color" == 1 ]]; then printf '    \033[38;5;79mANDROID\033[0m     \n'
   else printf '    ANDROID     \n'
   fi
 }

@@ -1,6 +1,6 @@
 # Termux Device Check
 
-A read-only Android dashboard for Termux: one green pixel-art Android robot on the left, with device details grouped on the right.
+A read-only Android dashboard for Termux: one retro pixel-art Android robot, with a dark visor and mint-green lights, on the left, with device details grouped on the right.
 
 ![Sample terminal dashboard with a green Android robot and grouped device details](docs/preview.svg)
 
