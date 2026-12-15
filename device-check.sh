@@ -203,23 +203,70 @@ section() {
   rows+=(''); kinds+=(muted)
 }
 
-terminal_report() {
-  local want_color="$1" i=0 j=0 green='' cyan='' reset='' columns='' cols=0 gutter=0 width color part tail remain glyph
-  local LC_ALL=C.UTF-8
-  local -a art=(
-    '    ╲     ╱'
-    '    ▄█████▄'
-    '   █ ●   ● █'
-    '   ▀▀▀▀▀▀▀▀▀'
-    ' ▄ █████████ ▄'
-    ' █ █████████ █'
-    ' █ █████████ █'
-    ' ▀ ▀███████▀ ▀'
-    '     ██ ██'
-    '     ▀▀ ▀▀'
-    '    ANDROID'
+# Draw two square-ish pixels per terminal cell, with no image protocol required.
+android_art() {
+  local color="$1" y x top bottom fg bg cell
+  local -a sprite=(
+    '...h........h...'
+    '...sh......hs...'
+    '....s......s....'
+    '.....hhhhhh.....'
+    '....hmmmmbbh....'
+    '...hmmmmmbbbh...'
+    '..hmmsmmmbsbbh..'
+    '..mms.mmms.bbs..'
+    '..mms.mmms.bbs..'
+    '..smmhmmmbhbbs..'
+    '...ssssssssss...'
+    '................'
+    '...hhhhhhhhhh...'
+    'hh.bmmmbbbbbs.hh'
+    'bs.bmmmbbbbbs.bs'
+    'bs.bmmmbbbbbs.bs'
+    'ss.bmmmbbbbbs.bs'
+    '.s.bmmmbbbbbs.s.'
+    '...sbbbbbbbbs...'
+    '....bbbssbbs....'
+    '....bbs..bbs....'
+    '....bbs..bbs....'
+    '....sbs..bbs....'
+    '.....ss..ss.....'
   )
-  local -a rows=() kinds=()
+  local -A palette=([s]=22 [b]=28 [m]=35 [h]=78)
+  for ((y=0; y<${#sprite[@]}; y+=2)); do
+    for ((x=0; x<16; x++)); do
+      top=${sprite[y]:x:1}
+      bottom=${sprite[y+1]:x:1}
+      fg='' bg=''
+      case "$top$bottom" in
+        '..') cell=' ';;
+        .?) cell='▄'; fg=${palette[$bottom]};;
+        ?.) cell='▀'; fg=${palette[$top]};;
+        *)
+          fg=${palette[$top]}
+          if [[ "$color" == 1 && "$top" != "$bottom" ]]; then
+            cell='▀'; bg=${palette[$bottom]}
+          else cell='█'
+          fi;;
+      esac
+      if [[ "$color" == 1 && -n "$fg" ]]; then
+        if [[ -n "$bg" ]]; then printf '\033[38;5;%s;48;5;%sm%s\033[0m' "$fg" "$bg" "$cell"
+        else printf '\033[38;5;%sm%s\033[0m' "$fg" "$cell"
+        fi
+      else printf '%s' "$cell"
+      fi
+    done
+    printf '\n'
+  done
+  if [[ "$color" == 1 ]]; then printf '    \033[38;5;78mANDROID\033[0m     \n'
+  else printf '    ANDROID     \n'
+  fi
+}
+
+terminal_report() {
+  local want_color="$1" i=0 j=0 art_color=0 cyan='' reset='' columns='' cols=0 gutter=0 width color part tail remain
+  local LC_ALL=C.UTF-8
+  local -a art=() rows=() kinds=()
   if [[ -t 1 ]]; then
     read -r _ columns < <(stty size 2>/dev/null < /dev/tty) || :
   fi
@@ -227,8 +274,9 @@ terminal_report() {
   [[ "$columns" =~ ^[1-9][0-9]{0,3}$ ]] || columns=80
   cols="$columns"
   if [[ "$want_color" == 1 && -t 1 && "${TERM:-dumb}" != dumb && -z "${NO_COLOR:-}" ]]; then
-    green=$'\033[1;32m'; cyan=$'\033[1;36m'; reset=$'\033[0m'
+    art_color=1; cyan=$'\033[1;36m'; reset=$'\033[0m'
   fi
+  mapfile -t art < <(android_art "$art_color")
   section 'DEVICE & SYSTEM' manufacturer brand model device_codename vendor_os vendor_os_version android sdk security_patch kernel uptime termux_version session
   section 'PROCESSOR' soc soc_vendor platform online_cpus arch abi gpu_driver
   section 'BATTERY' battery battery_status battery_power battery_temperature battery_health
@@ -241,7 +289,7 @@ terminal_report() {
   if (( cols >= 43 )); then
     gutter=18
   else
-    for part in "${art[@]}"; do printf '%s%s%s\n' "$green" "$part" "$reset"; done
+    for part in "${art[@]}"; do printf '%s\n' "$part"; done
     printf '\n'
   fi
   width=$((cols - gutter - 1))
@@ -258,8 +306,9 @@ terminal_report() {
       done
       tail=${remain:${#part}}
       if ((gutter)); then
-        glyph=${art[j]:-}
-        printf '%s%s%s%*s' "$green" "$glyph" "$reset" "$((gutter - ${#glyph}))" ''
+        if ((j < ${#art[@]})); then printf '%s%*s' "${art[j]}" "$((gutter - 16))" ''
+        else printf '%*s' "$gutter" ''
+        fi
       fi
       printf '%s%s%s\n' "$color" "$part" "$reset"
       j=$((j+1))

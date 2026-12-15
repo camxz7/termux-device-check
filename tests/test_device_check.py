@@ -108,6 +108,48 @@ class ReportTests(unittest.TestCase):
         self.assertTrue(any(row.startswith("Manufacturer:") for row in rows))
         self.assertFalse(any("ANDROID" in row and ":" in row for row in rows))
 
+    def test_sprite_rows_keep_a_fixed_width(self):
+        r = subprocess.run(["bash", "-c", 'source "$1"; android_art 0', "sprite", str(SCRIPT)],
+                           env=self.env, text=True, capture_output=True, check=True)
+        rows = r.stdout.splitlines()
+        self.assertEqual(len(rows), 13)
+        self.assertTrue(all(len(row) == 16 for row in rows))
+        self.assertEqual(rows[-1].strip(), "ANDROID")
+        self.assertIn("███▀████▀███", rows[3])
+
+    @unittest.skipUnless(__import__("shutil").which("script"), "script not installed")
+    def test_sprite_ansi_does_not_change_text_alignment(self):
+        import re, shlex
+        self.env.pop("NO_COLOR", None)
+        command = shlex.quote(str(SCRIPT))
+        def run(flag):
+            return subprocess.run(["script", "-qe", "-c",
+                                   f"stty rows 36 cols 49; bash {command} --no-api {flag}",
+                                   "/dev/null"], env=self.env, capture_output=True,
+                                  text=True, check=True, timeout=15).stdout
+        colored = run("")
+        plain = run("--no-color")
+        self.assertIn("\x1b[38;5;78", colored)
+        self.assertNotIn("\x1b", plain)
+        ansi = re.compile(r"\x1b\[[\d;]*m")
+        visible = ansi.sub("", colored)
+        color_rows, plain_rows = visible.splitlines(), plain.splitlines()
+        self.assertEqual(color_rows[:2], plain_rows[:2])
+        for c, p in zip(color_rows[2:15], plain_rows[2:15]):
+            self.assertEqual(c[18:], p[18:])
+            self.assertEqual([ch == " " for ch in c[:18]], [ch == " " for ch in p[:18]])
+        self.assertTrue(all(len(line) < 49 for line in visible.splitlines()))
+
+    def test_sprite_preview_has_no_external_assets(self):
+        import xml.etree.ElementTree as ET
+        preview = ET.parse(ROOT / "docs" / "preview.svg")
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        pixels = preview.find(".//svg:g[@shape-rendering='crispEdges']", ns)
+        self.assertIsNotNone(pixels)
+        self.assertTrue(all(item.attrib["width"] == "9" for item in pixels))
+        self.assertEqual(len({item.attrib["fill"] for item in pixels}), 4)
+        self.assertIsNone(preview.find(".//svg:image", ns))
+
     def test_redirect_has_no_ansi(self):
         self.assertNotIn("\x1b", self.run_report().stdout)
 

@@ -1,6 +1,6 @@
 # Termux Device Check
 
-A read-only Android dashboard for Termux: one green Android robot on the left, with device details grouped on the right.
+A read-only Android dashboard for Termux: one green pixel-art Android robot on the left, with device details grouped on the right.
 
 ![Sample terminal dashboard with a green Android robot and grouped device details](docs/preview.svg)
 
@@ -44,4 +44,4 @@ bash -n device-check.sh
 python3 -m unittest discover -s tests -v
 ```
 
-The tests use Linux and simulated Android commands; install `jq` to exercise the API parsing tests. The original version was run on an HONOR phone. The expanded dashboard has not yet been verified on that phone.
+The tests use Linux and simulated Android commands; install `jq` to exercise the API parsing tests. The original version was run on an HONOR phone. The grouped layout and MagicOS detection were seen on that phone. The updated pixel art was tested in a pseudo-terminal, not on the phone.
