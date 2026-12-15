@@ -112,10 +112,10 @@ class ReportTests(unittest.TestCase):
         r = subprocess.run(["bash", "-c", 'source "$1"; android_art 0', "sprite", str(SCRIPT)],
                            env=self.env, text=True, capture_output=True, check=True)
         rows = r.stdout.splitlines()
-        self.assertEqual(len(rows), 13)
+        self.assertEqual(len(rows), 14)
         self.assertTrue(all(len(row) == 16 for row in rows))
         self.assertEqual(rows[-1].strip(), "ANDROID")
-        self.assertIn("███▀████▀███", rows[3])
+        self.assertIn("███  ██  ███", rows[4])
 
     @unittest.skipUnless(__import__("shutil").which("script"), "script not installed")
     def test_sprite_ansi_does_not_change_text_alignment(self):
@@ -132,10 +132,12 @@ class ReportTests(unittest.TestCase):
         self.assertIn("\x1b[38;5;78", colored)
         self.assertNotIn("\x1b", plain)
         ansi = re.compile(r"\x1b\[[\d;]*m")
-        visible = ansi.sub("", colored)
+        solid = re.sub(r"\x1b\[48;5;\d+m \x1b\[0m", "█", colored)
+        self.assertNotEqual(colored, solid)
+        visible = ansi.sub("", solid)
         color_rows, plain_rows = visible.splitlines(), plain.splitlines()
         self.assertEqual(color_rows[:2], plain_rows[:2])
-        for c, p in zip(color_rows[2:15], plain_rows[2:15]):
+        for c, p in zip(color_rows[2:16], plain_rows[2:16]):
             self.assertEqual(c[18:], p[18:])
             self.assertEqual([ch == " " for ch in c[:18]], [ch == " " for ch in p[:18]])
         self.assertTrue(all(len(line) < 49 for line in visible.splitlines()))

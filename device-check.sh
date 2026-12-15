@@ -208,31 +208,33 @@ android_art() {
   local color="$1" y x top bottom fg bg cell
   local -a sprite=(
     '...h........h...'
-    '...sh......hs...'
-    '....s......s....'
+    '....h......h....'
+    '.....h....h.....'
     '.....hhhhhh.....'
-    '....hmmmmbbh....'
-    '...hmmmmmbbbh...'
-    '..hmmsmmmbsbbh..'
-    '..mms.mmms.bbs..'
-    '..mms.mmms.bbs..'
-    '..smmhmmmbhbbs..'
-    '...ssssssssss...'
+    '....hmmmmmmh....'
+    '...hmmmmmmmmh...'
+    '..hmmmmmmmmmmh..'
+    '..hmmmmmmmmmmh..'
+    '..mmm..mm..mmm..'
+    '..mmm..mm..mmm..'
+    '..bbbbbbbbbbbb..'
+    '...bbbbbbbbbb...'
     '................'
-    '...hhhhhhhhhh...'
-    'hh.bmmmbbbbbs.hh'
-    'bs.bmmmbbbbbs.bs'
-    'bs.bmmmbbbbbs.bs'
-    'ss.bmmmbbbbbs.bs'
-    '.s.bmmmbbbbbs.s.'
-    '...sbbbbbbbbs...'
-    '....bbbssbbs....'
-    '....bbs..bbs....'
-    '....bbs..bbs....'
-    '....sbs..bbs....'
-    '.....ss..ss.....'
+    '................'
+    '..h.hhhhhhhh.h..'
+    '.hm.hhhhhhhh.mh.'
+    '.mm.mmmmmmmm.mm.'
+    '.mm.mmmmmmmm.mm.'
+    '.mb.mmmmmmmm.bm.'
+    '..b.mmmmmmmm.b..'
+    '....bbbbbbbb....'
+    '....bbbbbbbb....'
+    '.....bb..bb.....'
+    '.....bs..sb.....'
+    '.....bs..sb.....'
+    '................'
   )
-  local -A palette=([s]=22 [b]=28 [m]=35 [h]=78)
+  local -A palette=([s]=29 [b]=35 [m]=72 [h]=78)
   for ((y=0; y<${#sprite[@]}; y+=2)); do
     for ((x=0; x<16; x++)); do
       top=${sprite[y]:x:1}
@@ -251,6 +253,9 @@ android_art() {
       esac
       if [[ "$color" == 1 && -n "$fg" ]]; then
         if [[ -n "$bg" ]]; then printf '\033[38;5;%s;48;5;%sm%s\033[0m' "$fg" "$bg" "$cell"
+        elif [[ "$cell" == '█' ]]; then
+          # A background fill reaches the cell edges even if the font leaves glyph gaps.
+          printf '\033[48;5;%sm \033[0m' "$fg"
         else printf '\033[38;5;%sm%s\033[0m' "$fg" "$cell"
         fi
       else printf '%s' "$cell"

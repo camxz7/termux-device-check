@@ -44,4 +44,4 @@ bash -n device-check.sh
 python3 -m unittest discover -s tests -v
 ```
 
-The tests use Linux and simulated Android commands; install `jq` to exercise the API parsing tests. The original version was run on an HONOR phone. The grouped layout and MagicOS detection were seen on that phone. The updated pixel art was tested in a pseudo-terminal, not on the phone.
+The tests use Linux and simulated Android commands; install `jq` to exercise the API parsing tests. The original version was run on an HONOR phone. The grouped layout, MagicOS detection and the original sprite were seen on an HONOR phone. The refined sprite was checked in a pseudo-terminal.
