@@ -1,22 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="650" height="350" viewBox="0 0 650 350" role="img" aria-labelledby="t">
-<title id="t">Termux Device Check dashboard concept with illustrative values</title>
-<rect width="650" height="350" rx="12" fill="#0d1117"/><rect x=".5" y=".5" width="649" height="349" rx="12" fill="none" stroke="#30363d"/>
-<path d="M0 42h650" stroke="#30363d"/>
-<circle cx="20" cy="21" r="4" fill="#ff7b72"/><circle cx="33" cy="21" r="4" fill="#e3b341"/><circle cx="46" cy="21" r="4" fill="#3fb950"/>
-<g font-family="Consolas,DejaVu Sans Mono,monospace" font-size="14">
-<text x="65" y="26" fill="#c9d1d9">termux · device-check.sh</text>
-<text x="30" y="77" fill="#79c0ff" font-size="18" font-weight="bold">TERMUX DEVICE CHECK</text>
-<text x="619" y="77" fill="#8b949e" text-anchor="end" font-size="12">SAMPLE DATA</text>
-<text fill="#44ed9e" x="30" y="116" xml:space="preserve">    \         /</text><text fill="#8ac3ff" x="234" y="116">Manufacturer</text><text fill="#e6edf3" x="400" y="116">Example Labs</text>
-<text fill="#44ed9e" x="30" y="136" xml:space="preserve">     \_______/</text><text fill="#8ac3ff" x="234" y="136">Model</text><text fill="#e6edf3" x="400" y="136">Demo Phone</text>
-<text fill="#44ed9e" x="30" y="156" xml:space="preserve">    /         \</text><text fill="#8ac3ff" x="234" y="156">Android</text><text fill="#e6edf3" x="400" y="156">15</text>
-<text fill="#44ed9e" x="30" y="176" xml:space="preserve">   |  o     o  |</text><text fill="#8ac3ff" x="234" y="176">Security patch</text><text fill="#e6edf3" x="400" y="176">2026-01-05</text>
-<text fill="#44ed9e" x="30" y="196" xml:space="preserve">   +-----------+</text><text fill="#8ac3ff" x="234" y="196">Chipset</text><text fill="#e6edf3" x="400" y="196">Demo chipset</text>
-<text fill="#44ed9e" x="30" y="216" xml:space="preserve"> []|           |[]</text><text fill="#8ac3ff" x="234" y="216">Online CPUs</text><text fill="#e6edf3" x="400" y="216">8</text>
-<text fill="#44ed9e" x="30" y="236" xml:space="preserve"> []|  ANDROID  |[]</text><text fill="#8ac3ff" x="234" y="236">Architecture</text><text fill="#e6edf3" x="400" y="236">aarch64</text>
-<text fill="#44ed9e" x="30" y="256" xml:space="preserve"> []|           |[]</text><text fill="#8ac3ff" x="234" y="256">Kernel</text><text fill="#e6edf3" x="400" y="256">Linux 6.x</text>
-<text fill="#44ed9e" x="30" y="276" xml:space="preserve">   +-----------+</text><text fill="#8ac3ff" x="234" y="276">Uptime</text><text fill="#e6edf3" x="400" y="276">0d 04h 12m</text>
-<text fill="#44ed9e" x="30" y="296" xml:space="preserve">     ||     ||</text><text fill="#8ac3ff" x="234" y="296">RAM total</text><text fill="#e6edf3" x="400" y="296">8.00 GiB</text>
-<text fill="#44ed9e" x="30" y="316" xml:space="preserve">     ||     ||</text><text fill="#8ac3ff" x="234" y="316">RAM available</text><text fill="#e6edf3" x="400" y="316">3.74 GiB</text>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 630" role="img" aria-labelledby="title desc">
+<title id="title">Termux Device Check</title><desc id="desc">A green Android robot on the left, grouped sample readings on the right.</desc>
+<rect width="690" height="630" rx="14" fill="#09090b"/>
+<rect x="1" y="1" width="688" height="628" rx="13" fill="none" stroke="#2d3437"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15">
+<text x="25" y="33" fill="#9ca3af">$ bash device-check.sh</text>
+<text x="25" y="62" fill="#67e8f9" font-weight="700">TERMUX DEVICE CHECK</text>
+<path d="M24 76H666" stroke="#30363d"/>
+<g fill="#3DDC84" transform="translate(38 106)">
+<path d="M28 46a56 56 0 0 1 112 0z"/><rect x="28" y="52" width="112" height="87" rx="12"/><rect x="7" y="53" width="16" height="70" rx="8"/><rect x="145" y="53" width="16" height="70" rx="8"/><rect x="49" y="116" width="21" height="55" rx="10"/><rect x="98" y="116" width="21" height="55" rx="10"/><path d="M52 7l-9-15m73 15 9-15" stroke="#3DDC84" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="29" r="4" fill="#09090b"/><circle cx="108" cy="29" r="4" fill="#09090b"/></g>
+<text x="84" y="304" fill="#3DDC84">ANDROID</text>
+<text x="230" y="103" fill="#67e8f9" font-weight="700">[ DEVICE &amp; SYSTEM ]</text>
+<text x="230" y="123" fill="#e5e7eb">Model:  Example phone</text>
+<text x="230" y="143" fill="#e5e7eb">Brand OS:  MagicOS</text>
+<text x="230" y="163" fill="#e5e7eb">Android:  16</text>
+<text x="230" y="189" fill="#67e8f9" font-weight="700">[ PROCESSOR ]</text>
+<text x="230" y="209" fill="#e5e7eb">Chipset:  Example SoC</text>
+<text x="230" y="229" fill="#e5e7eb">Online CPUs:  8</text>
+<text x="230" y="255" fill="#67e8f9" font-weight="700">[ BATTERY ]</text>
+<text x="230" y="275" fill="#e5e7eb">Battery level:  61%</text>
+<text x="230" y="295" fill="#e5e7eb">Battery temp:  28.4 °C</text>
+<text x="230" y="321" fill="#67e8f9" font-weight="700">[ DISPLAY ]</text>
+<text x="230" y="341" fill="#e5e7eb">Display size:  1080x2400</text>
+<text x="230" y="361" fill="#e5e7eb">Refresh cap:  120 Hz</text>
+<text x="230" y="387" fill="#67e8f9" font-weight="700">[ MEMORY &amp; STORAGE ]</text>
+<text x="230" y="407" fill="#e5e7eb">RAM total:  7.36 GiB</text>
+<text x="230" y="427" fill="#e5e7eb">Storage free:  155.81 GiB</text>
+<text x="230" y="453" fill="#67e8f9" font-weight="700">[ CAMERA ]</text>
+<text x="230" y="473" fill="#e5e7eb">Rear camera:  2 exposed / JPEG 4000x3000</text>
+<text x="230" y="499" fill="#67e8f9" font-weight="700">[ AUDIO ]</text>
+<text x="230" y="519" fill="#e5e7eb">Media volume:  7/15</text>
+<text x="230" y="539" fill="#e5e7eb">Output rate:  48000 Hz</text>
+<text x="230" y="559" fill="#e5e7eb">Speaker count:  Not exposed</text>
+</g></svg>
